@@ -12,7 +12,6 @@ RSpec.describe "goals/new", type: :view do
     render
 
     assert_select "form[action=?][method=?]", goals_path, "post" do
-
       assert_select "input[name=?]", "goal[description]"
 
       assert_select "input[name=?]", "goal[achieved]"
