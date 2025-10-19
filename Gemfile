@@ -51,6 +51,7 @@ gem "tailwindcss-rails"
 
 # PDF Generation
 gem "prawn"
+gem "groupdate"
 
 group :development, :test do
   # Testing framework
@@ -77,4 +78,5 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem "shoulda-matchers"
 end
