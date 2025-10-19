@@ -1,13 +1,62 @@
-<div class="container mx-auto p-6">
-  <h1 class="text-2xl font-bold mb-4">Welcome to AI Journal</h1>
-  <% if user_signed_in? %>
-    <p class="mb-2">Signed in as <strong><%= current_user.name.presence || current_user.email %></strong></p>
-    <p class="mb-4">Streak: <%= current_user.learning_streak %> day(s)</p>
-    <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-blue-600 underline" %>
-  <% else %>
-    <div class="space-x-4">
-      <%= link_to "Sign up", new_user_registration_path, class: "text-blue-600 underline" %>
-      <%= link_to "Log in", new_user_session_path, class: "text-blue-600 underline" %>
-    </div>
-  <% end %>
+<div class="max-w-3xl mx-auto py-10 px-4">
+  <div class="bg-white rounded-xl shadow-md p-8">
+    <h1 class="text-3xl font-extrabold mb-2 text-gray-900">Welcome to <span class="text-blue-600">AI Journal</span></h1>
+    <% if user_signed_in? %>
+      <p class="mb-2 text-lg">Signed in as <span class="font-bold text-blue-700"><%= current_user.name.presence || current_user.email %></span></p>
+      <div class="flex items-center gap-4 mb-6">
+        <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full font-semibold">Streak: <%= current_user.learning_streak %> day(s)</span>
+        <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete }, class: "text-red-600 underline font-semibold" %>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div class="bg-gray-50 rounded-lg p-4 shadow">
+          <h2 class="text-xl font-bold mb-2 text-gray-800">Recent Notes</h2>
+          <% notes = current_user.notes.order(date: :desc).limit(3) %>
+          <% if notes.any? %>
+            <ul>
+              <% notes.each do |note| %>
+                <li class="mb-2 flex justify-between items-center">
+                  <span><%= note.title %> <span class="text-xs text-gray-500">(<%= note.date %>)</span></span>
+                  <%= link_to "View", note_path(note), class: "text-blue-500 hover:underline text-sm" %>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="text-gray-500">No notes yet.</p>
+          <% end %>
+          <%= link_to "All Notes", notes_path, class: "mt-2 inline-block text-blue-600 font-medium" %>
+          <%= link_to "New Note", new_note_path, class: "ml-4 inline-block text-green-600 font-medium" %>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-4 shadow">
+          <h2 class="text-xl font-bold mb-2 text-gray-800">Recent Goals</h2>
+          <% goals = current_user.goals.order(target_date: :desc).limit(3) %>
+          <% if goals.any? %>
+            <ul>
+              <% goals.each do |goal| %>
+                <li class="mb-2 flex justify-between items-center">
+                  <span><%= goal.description %> <span class="text-xs text-gray-500">(<%= goal.target_date %>)</span></span>
+                  <%= link_to "View", goal_path(goal), class: "text-blue-500 hover:underline text-sm" %>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="text-gray-500">No goals yet.</p>
+          <% end %>
+          <%= link_to "All Goals", goals_path, class: "mt-2 inline-block text-blue-600 font-medium" %>
+          <%= link_to "New Goal", new_goal_path, class: "ml-4 inline-block text-green-600 font-medium" %>
+        </div>
+      </div>
+      <div class="bg-blue-50 rounded-lg p-4 shadow flex flex-col md:flex-row items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-blue-700 mb-1">AI Insights</h2>
+          <p class="text-gray-700">Generate smart summaries and next steps for your notes using Gemini AI.</p>
+        </div>
+        <%= link_to "Try AI Insight", notes_path, class: "mt-3 md:mt-0 px-4 py-2 bg-purple-600 text-white rounded font-semibold shadow hover:bg-purple-500" %>
+      </div>
+    <% else %>
+      <div class="space-y-4">
+        <%= link_to "Sign up", new_user_registration_path, class: "block w-full text-center px-4 py-2 bg-blue-600 text-white rounded font-bold shadow hover:bg-blue-500" %>
+        <%= link_to "Log in", new_user_session_path, class: "block w-full text-center px-4 py-2 bg-gray-600 text-white rounded font-bold shadow hover:bg-gray-500" %>
+      </div>
+    <% end %>
+  </div>
 </div>

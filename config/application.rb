@@ -11,6 +11,14 @@ module AiJournal
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 8.0
 
+    # Allow opting into SQLite even if a DATABASE_URL is present (e.g., via .env)
+    # by unsetting it very early in boot when USE_SQLITE=true.
+    config.before_configuration do
+      if ENV["USE_SQLITE"] == "true"
+        ENV.delete("DATABASE_URL")
+      end
+    end
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

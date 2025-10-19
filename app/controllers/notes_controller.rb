@@ -60,8 +60,16 @@ class NotesController < ApplicationController
 
   # POST /notes/:id/generate_insight
   def generate_insight
-    insight = AiService.new.summarize(@note.content.to_s)
-    redirect_to @note, notice: (insight.presence || "No insight generated.")
+    service = AiService.new
+    insight = service.summarize(@note.content.to_s)
+    if insight.present?
+      @note.update(ai_insight: insight)
+      redirect_to @note, notice: "AI insight generated."
+    else
+      msg = "No insight generated"
+      msg += ": #{service.last_error}" if service.respond_to?(:last_error) && service.last_error.present?
+      redirect_to @note, alert: msg
+    end
   end
 
   # GET /notes/export

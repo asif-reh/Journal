@@ -10,12 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_19_163637) do
-  create_schema "neon_auth"
-
-  # These are extensions that must be enabled in order to support this database
-  enable_extension "pg_catalog.plpgsql"
-
+ActiveRecord::Schema[8.0].define(version: 2025_10_19_170534) do
   create_table "goals", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "description"
@@ -33,6 +28,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_19_163637) do
     t.date "date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "ai_insight"
     t.index ["user_id"], name: "index_notes_on_user_id"
   end
 

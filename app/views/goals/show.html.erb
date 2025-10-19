@@ -1,15 +1,18 @@
-<% content_for :title, "Showing goal" %>
+<% content_for :title, "Goal Details" %>
 
-<div class="md:w-2/3 w-full">
+<div class="max-w-2xl mx-auto py-8">
   <% if notice.present? %>
-    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+    <div class="mb-6 p-4 bg-green-50 text-green-700 rounded shadow font-medium"><%= notice %></div>
   <% end %>
-
-  <h1 class="font-bold text-4xl">Showing goal</h1>
-
-  <%= render @goal %>
-
-  <%= link_to "Edit this goal", edit_goal_path(@goal), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to goals", goals_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Destroy this goal", @goal, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+  <div class="bg-white rounded-xl shadow p-6">
+    <h1 class="text-2xl font-bold mb-2 text-gray-900"><%= @goal.title %></h1>
+    <p class="mb-2 text-gray-600">Target Date: <span class="font-semibold"><%= @goal.target_date %></span></p>
+    <div class="mb-4 text-gray-800"><%= @goal.description %></div>
+    <div class="mb-2 text-gray-700">Achieved: <span class="font-semibold"><%= @goal.achieved? ? "Yes" : "No" %></span></div>
+    <div class="flex flex-wrap gap-2 mt-6">
+      <%= link_to "Edit", edit_goal_path(@goal), class: "rounded px-4 py-2 bg-yellow-100 hover:bg-yellow-200 text-sm font-medium" %>
+      <%= link_to "Back to Goals", goals_path, class: "rounded px-4 py-2 bg-gray-100 hover:bg-gray-200 text-sm font-medium" %>
+      <%= button_to "Destroy", @goal, method: :delete, class: "rounded px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm font-medium", data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  </div>
 </div>

@@ -1,9 +1,8 @@
-<%= form_with(model: note, class: "contents") do |form| %>
+<%= form_with(model: note, class: "max-w-xl mx-auto bg-white rounded-xl shadow p-6") do |form| %>
   <% if note.errors.any? %>
-    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
-      <h2><%= pluralize(note.errors.count, "error") %> prohibited this note from being saved:</h2>
-
-      <ul class="list-disc ml-6">
+    <div id="error_explanation" class="mb-6 p-4 bg-red-50 text-red-700 rounded shadow font-medium">
+      <h2 class="font-bold mb-2"><%= pluralize(note.errors.count, "error") %> prohibited this note from being saved:</h2>
+      <ul class="list-disc pl-5">
         <% note.errors.each do |error| %>
           <li><%= error.full_message %></li>
         <% end %>
@@ -11,22 +10,23 @@
     </div>
   <% end %>
 
-  <div class="my-5">
-    <%= form.label :title %>
-    <%= form.text_field :title, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": note.errors[:title].none?, "border-red-400 focus:outline-red-600": note.errors[:title].any?}] %>
+  <div class="mb-4">
+    <%= form.label :title, class: "block font-semibold mb-1 text-gray-700" %>
+    <%= form.text_field :title, class: ["w-full px-3 py-2 border border-gray-300 rounded-md focus:ring focus:ring-blue-200", {"border-red-400 focus:outline-red-600": note.errors[:title].any?}] %>
   </div>
 
-  <div class="my-5">
-    <%= form.label :content %>
-    <%= form.text_area :content, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": note.errors[:content].none?, "border-red-400 focus:outline-red-600": note.errors[:content].any?}] %>
+  <div class="mb-4">
+    <%= form.label :date, class: "block font-semibold mb-1 text-gray-700" %>
+    <%= form.date_field :date, class: ["w-full px-3 py-2 border border-gray-300 rounded-md focus:ring focus:ring-blue-200", {"border-red-400 focus:outline-red-600": note.errors[:date].any?}] %>
   </div>
 
-  <div class="my-5">
-    <%= form.label :date %>
-    <%= form.date_field :date, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": note.errors[:date].none?, "border-red-400 focus:outline-red-600": note.errors[:date].any?}] %>
+  <div class="mb-4">
+    <%= form.label :content, class: "block font-semibold mb-1 text-gray-700" %>
+    <%= form.text_area :content, rows: 6, class: ["w-full px-3 py-2 border border-gray-300 rounded-md focus:ring focus:ring-blue-200", {"border-red-400 focus:outline-red-600": note.errors[:content].any?}] %>
   </div>
 
-  <div class="inline">
-    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  <div class="flex gap-2 mt-6">
+    <%= form.submit class: "rounded px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium" %>
+    <%= link_to "Back", notes_path, class: "rounded px-4 py-2 bg-gray-100 hover:bg-gray-200 font-medium" %>
   </div>
 <% end %>

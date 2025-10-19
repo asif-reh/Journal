@@ -1,16 +1,30 @@
-<% content_for :title, "Showing note" %>
+<% content_for :title, "Note Details" %>
 
-<div class="md:w-2/3 w-full">
+<div class="max-w-2xl mx-auto py-8">
   <% if notice.present? %>
-    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+    <div class="mb-6 p-4 bg-green-50 text-green-700 rounded shadow font-medium"><%= notice %></div>
   <% end %>
+  <% if alert.present? %>
+    <div class="mb-6 p-4 bg-yellow-50 text-yellow-800 rounded shadow font-medium"><%= alert %></div>
+  <% end %>
+  <div class="bg-white rounded-xl shadow p-6">
+    <h1 class="text-2xl font-bold mb-2 text-gray-900"><%= @note.title %></h1>
+    <p class="mb-2 text-gray-600">Date: <span class="font-semibold"><%= @note.date %></span></p>
+    <div class="mb-4 text-gray-800"><%= @note.content %></div>
 
-  <h1 class="font-bold text-4xl">Showing note</h1>
-
-  <%= render @note %>
-
-  <%= link_to "Edit this note", edit_note_path(@note), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to notes", notes_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Destroy this note", @note, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
-  <%= button_to "Generate AI Insight", generate_insight_note_path(@note), method: :post, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-purple-600 hover:bg-purple-500 font-medium cursor-pointer" %>
+    <% if @note.respond_to?(:ai_insight) && @note.ai_insight.present? %>
+      <div class="mb-4 p-4 bg-purple-50 text-purple-800 rounded border border-purple-200">
+        <div class="font-semibold mb-2">AI Insight</div>
+        <pre class="whitespace-pre-wrap text-sm"><%= @note.ai_insight %></pre>
+      </div>
+    <% elsif notice.blank? %>
+      <div class="mb-4 p-4 bg-gray-50 text-gray-700 rounded border">No AI insight yet.</div>
+    <% end %>
+    <div class="flex flex-wrap gap-2 mt-6">
+      <%= link_to "Edit", edit_note_path(@note), class: "rounded px-4 py-2 bg-yellow-100 hover:bg-yellow-200 text-sm font-medium" %>
+      <%= link_to "Back to Notes", notes_path, class: "rounded px-4 py-2 bg-gray-100 hover:bg-gray-200 text-sm font-medium" %>
+      <%= button_to "Destroy", @note, method: :delete, class: "rounded px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-sm font-medium", data: { turbo_confirm: "Are you sure?" } %>
+      <%= button_to "AI Insight", generate_insight_note_path(@note), method: :post, class: "rounded px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white text-sm font-medium" %>
+    </div>
+  </div>
 </div>
